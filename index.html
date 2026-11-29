@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>평택·안성 알짜 공고 모음</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
+    h1 { font-size: 22px; margin-bottom: 16px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #ddd; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    input { flex: 1; min-width: 160px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: block; text-decoration: none; color: inherit; }
+    .card:hover { transform: translateY(-2px); transition: 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px; font-weight: bold; margin-right: 6px; }
+    .평택 { background: #dbeafe; color: #1d4ed8; }
+    .안성 { background: #dcfce7; color: #15803d; }
+    .new-badge { background: #ef4444; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; vertical-align: middle; }
+    .org { font-size: 13px; color: #666; }
+    .date { font-size: 12px; color: #888; }
+    .title { font-size: 16px; font-weight: 600; margin-top: 8px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>📢 평택·안성 숨은 채용 공고</h1>
+
+  <div class="controls">
+    <button class="active" onclick="setRegion('전체', this)">전체</button>
+    <button onclick="setRegion('평택', this)">평택</button>
+    <button onclick="setRegion('안성', this)">안성</button>
+    <input type="text" id="search" placeholder="키워드 검색 (예: 공무직, 사무)" oninput="render()" />
+  </div>
+
+  <div id="list">불러오는 중...</div>
+
+  <script>
+    let allJobs = [];
+    let currentRegion = "전체";
+
+    fetch("jobs.json")
+      .then(res => res.json())
+      .then(data => { allJobs = data; render(); })
+      .catch(() => {
+        document.getElementById("list").innerHTML = "⚠️ 데이터를 못 불러왔어요. 로컬 서버가 켜져 있는지 확인해 주세요!";
+      });
+
+    function setRegion(region, btn) {
+      currentRegion = region;
+      document.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    // 최근 3일 이내 글인지 확인하는 함수
+    function isRecent(dateStr) {
+      if (!dateStr) return false;
+      const diffDays = (new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24);
+      return diffDays >= -1 && diffDays <= 3;
+    }
+
+    function render() {
+      const keyword = document.getElementById("search").value.trim();
+      const filtered = allJobs.filter(job => {
+        const matchRegion = currentRegion === "전체" || job.region === currentRegion;
+        const matchWord = !keyword || job.title.includes(keyword) || job.org.includes(keyword);
+        return matchRegion && matchWord;
+      });
+
+      const listEl = document.getElementById("list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<p>조건에 맞는 공고가 아직 없습니다.</p>";
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(job => `
+        <a class="card" href="${job.link}" target="_blank">
+          <div class="card-top">
+            <div>
+              <span class="badge ${job.region}">${job.region}</span>
+              <span class="org">${job.org}</span>
+            </div>
+            <span class="date">${job.date || "날짜미상"}</span>
+          </div>
+          <div class="title">
+            ${job.title}
+            ${isRecent(job.date) ? '<span class="new-badge">NEW</span>' : ''}
+          </div>
+        </a>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
