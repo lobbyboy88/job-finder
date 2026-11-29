@@ -1,15 +1,16 @@
 import json
+import os
 import re
 import requests
 import urllib3
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
-# SSL 경고 메시지 숨기기 (평택도시공사 등 관공서 인증서 우회용)
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 INCLUDE_WORDS = ["공무직", "채용", "모집", "기간제", "계약직", "구인", "무기계약", "대체", "직원", "강사"]
 EXCLUDE_WORDS = ["합격", "서류전형", "면접", "결과", "취소", "마감", "공개", "도움방", "인력풀", "공고문서"]
+WEBAPP_URL = "https://lobbyboy88.github.io/job-finder/"
 
 def is_good_job(title):
     has_include = any(word in title for word in INCLUDE_WORDS)
@@ -21,6 +22,29 @@ def extract_date(text):
     if match:
         return f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
     return ""
+
+def send_telegram(new_jobs):
+    token = os.environ.get("TELEGRAM_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat_id or not new_jobs:
+        return
+
+    lines = [f"📢 평택·안성 새 공고 {len(new_jobs)}건 도착!\n"]
+    for job in new_jobs[:10]:  # 너무 길어지지 않게 최대 10개까지 표시
+        lines.append(f"• [{job['region']} / {job['org']}]\n  {job['title']}\n  👉 {job['link']}")
+
+    if len(new_jobs) > 10:
+        lines.append(f"\n...외 {len(new_jobs) - 10}건 더 있음")
+
+    lines.append(f"\n📱 전체 보기: {WEBAPP_URL}")
+    text = "\n\n".join(lines)
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    try:
+        requests.post(url, data={"chat_id": chat_id, "text": text, "disable_web_page_preview": True}, timeout=10)
+        print(f"📨 텔레그램으로 새 공고 {len(new_jobs)}건 알림 발송 완료!")
+    except Exception as e:
+        print(f"❌ 텔레그램 발송 실패: {e}")
 
 def parse_rows(rows, site, seen_titles):
     found = []
@@ -54,6 +78,16 @@ def parse_rows(rows, site, seen_titles):
     return found
 
 def crawl():
+    # 1. 기존에 저장된 공고 목록 불러오기 (새 글 비교용)
+    old_keys = set()
+    if os.path.exists("jobs.json"):
+        try:
+            with open("jobs.json", "r", encoding="utf-8") as f:
+                old_jobs = json.load(f)
+                old_keys = {(j["org"], j["title"]) for j in old_jobs}
+        except Exception:
+            pass
+
     with open("sites.json", "r", encoding="utf-8") as f:
         sites = json.load(f)
 
@@ -65,7 +99,6 @@ def crawl():
     for site in sites:
         print(f"🔎 [{site['region']}] {site['org']} 확인 중...")
         try:
-            # verify=False 추가로 SSL 인증서 에러 해결
             res = requests.get(site["url"], headers=headers, timeout=15, verify=False)
             res.encoding = res.apparent_encoding
             soup = BeautifulSoup(res.text, "html.parser")
@@ -73,31 +106,32 @@ def crawl():
             seen_titles = set()
             selector = site.get("selector", "tbody tr")
 
-            # 1차 시도: 기본 표(tbody tr) 탐색
             rows = soup.select(selector)
             site_jobs = parse_rows(rows, site, seen_titles)
 
-            # 2차 시도: 표에서 0개면 리스트(li)나 게시판 영역에서 재탐색
             if len(site_jobs) == 0:
                 alt_rows = soup.select("ul li, .board_list tr, .list_box li, .bbs_list tr")
                 site_jobs = parse_rows(alt_rows, site, seen_titles)
 
             results.extend(site_jobs)
-
-            if len(site_jobs) == 0:
-                print(f"   ⚠️ 0개 수집 (자바스크립트 로딩 게시판일 수 있음)")
-            else:
-                print(f"   👉 {len(site_jobs)}개 수집 성공")
+            print(f"   👉 {len(site_jobs)}개 수집 성공" if site_jobs else "   ⚠️ 0개 수집")
 
         except Exception as e:
             print(f"   ❌ 에러 발생 ({site['org']}): {e}")
 
     results.sort(key=lambda x: x["date"], reverse=True)
 
+    # 2. 기존 목록에 없던 새 공고만 추려내기
+    new_jobs = [j for j in results if (j["org"], j["title"]) not in old_keys]
+
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
-    print(f"\n✅ 전체 완료! 총 {len(results)}개의 공고를 저장했습니다.")
+    print(f"\n✅ 전체 완료! 총 {len(results)}개 저장 (신규 {len(new_jobs)}개)")
+
+    # 3. 기존 데이터가 있었고, 새 공고가 1개 이상일 때만 텔레그램 발송
+    if old_keys and new_jobs:
+        send_telegram(new_jobs)
 
 if __name__ == "__main__":
     crawl()
