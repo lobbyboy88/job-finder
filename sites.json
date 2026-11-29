@@ -1,0 +1,56 @@
+[
+  {
+    "region": "안성",
+    "org": "안성시시설관리공단",
+    "url": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "평택",
+    "org": "평택교육지원청",
+    "url": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "평택",
+    "org": "평택도시공사",
+    "url": "https://www.puc.or.kr/noticeInfo/noticeInfoList.do",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "평택",
+    "org": "평택시복지재단",
+    "url": "https://www.pyeongtaek.go.kr/ptwf/board/list.do?bbsId=sub02_06",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "평택",
+    "org": "평택시문화재단",
+    "url": "https://www.pccf.or.kr/bbs/list.do?key=2603120031",
+    "selector": "a.ds-board-list__item"
+  },
+  {
+    "region": "안성",
+    "org": "안성교육지원청",
+    "url": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "평택",
+    "org": "평택시청",
+    "url": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "안성",
+    "org": "안성시청(공공)",
+    "url": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000",
+    "selector": "tbody tr"
+  },
+  {
+    "region": "안성",
+    "org": "안성시청(유관기관)",
+    "url": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000",
+    "selector": "tbody tr"
+  }
+]

@@ -7,9 +7,12 @@
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
     h1 { font-size: 22px; margin-bottom: 16px; }
-    .controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    button { padding: 8px 14px; border: 1px solid #ddd; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .org-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    button { padding: 8px 14px; border: 1px solid #ddd; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
     button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .org-btn { padding: 6px 12px; font-size: 13px; font-weight: 500; background: #eef2f6; border-color: transparent; color: #444; }
+    .org-btn.active { background: #1e293b; color: #fff; }
     input { flex: 1; min-width: 160px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; }
     .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: block; text-decoration: none; color: inherit; }
     .card:hover { transform: translateY(-2px); transition: 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
@@ -26,34 +29,70 @@
 <body>
   <h1>📢 평택·안성 숨은 채용 공고</h1>
 
+  <!-- 1단: 지역 필터 + 검색 -->
   <div class="controls">
-    <button class="active" onclick="setRegion('전체', this)">전체</button>
-    <button onclick="setRegion('평택', this)">평택</button>
-    <button onclick="setRegion('안성', this)">안성</button>
+    <button class="region-btn active" onclick="setRegion('전체', this)">전체</button>
+    <button class="region-btn" onclick="setRegion('평택', this)">평택</button>
+    <button class="region-btn" onclick="setRegion('안성', this)">안성</button>
     <input type="text" id="search" placeholder="키워드 검색 (예: 공무직, 사무)" oninput="render()" />
   </div>
+
+  <!-- 2단: 기관별 자동 필터 탭 -->
+  <div class="org-tabs" id="org-tabs"></div>
 
   <div id="list">불러오는 중...</div>
 
   <script>
     let allJobs = [];
     let currentRegion = "전체";
+    let currentOrg = "전체";
 
     fetch("jobs.json")
       .then(res => res.json())
-      .then(data => { allJobs = data; render(); })
+      .then(data => {
+        // 게시물 날짜 기준 최신순 확실하게 정렬
+        allJobs = data.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        renderOrgTabs();
+        render();
+      })
       .catch(() => {
         document.getElementById("list").innerHTML = "⚠️ 데이터를 못 불러왔어요. 로컬 서버가 켜져 있는지 확인해 주세요!";
       });
 
     function setRegion(region, btn) {
       currentRegion = region;
-      document.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      currentOrg = "전체"; // 지역을 바꾸면 기관 선택은 전체로 초기화
+      document.querySelectorAll(".region-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      renderOrgTabs();
       render();
     }
 
-    // 최근 3일 이내 글인지 확인하는 함수
+    function setOrg(org) {
+      currentOrg = org;
+      renderOrgTabs();
+      render();
+    }
+
+    // 현재 선택된 지역에 맞는 기관 탭과 공고 개수 자동 생성
+    function renderOrgTabs() {
+      const regionJobs = allJobs.filter(job => currentRegion === "전체" || job.region === currentRegion);
+      const orgCounts = {};
+      regionJobs.forEach(job => {
+        orgCounts[job.org] = (orgCounts[job.org] || 0) + 1;
+      });
+
+      const orgNames = Object.keys(orgCounts).sort();
+      const tabsEl = document.getElementById("org-tabs");
+
+      let html = `<button class="org-btn ${currentOrg === '전체' ? 'active' : ''}" onclick="setOrg('전체')">전체 기관 (${regionJobs.length})</button>`;
+      orgNames.forEach(org => {
+        html += `<button class="org-btn ${currentOrg === org ? 'active' : ''}" onclick="setOrg('${org}')">${org} (${orgCounts[org]})</button>`;
+      });
+
+      tabsEl.innerHTML = html;
+    }
+
     function isRecent(dateStr) {
       if (!dateStr) return false;
       const diffDays = (new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24);
@@ -64,8 +103,9 @@
       const keyword = document.getElementById("search").value.trim();
       const filtered = allJobs.filter(job => {
         const matchRegion = currentRegion === "전체" || job.region === currentRegion;
+        const matchOrg = currentOrg === "전체" || job.org === currentOrg;
         const matchWord = !keyword || job.title.includes(keyword) || job.org.includes(keyword);
-        return matchRegion && matchWord;
+        return matchRegion && matchOrg && matchWord;
       });
 
       const listEl = document.getElementById("list");
