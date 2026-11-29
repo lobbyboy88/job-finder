@@ -6,34 +6,48 @@
   <title>평택·안성 알짜 공고 모음</title>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
-    h1 { font-size: 22px; margin-bottom: 16px; }
+    .header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    h1 { font-size: 22px; margin: 0; }
+    .updated-at { font-size: 12px; color: #64748b; }
     .controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .org-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
     button { padding: 8px 14px; border: 1px solid #ddd; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
     button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .star-filter-btn.active { background: #eab308; color: #fff; border-color: #eab308; }
     .org-btn { padding: 6px 12px; font-size: 13px; font-weight: 500; background: #eef2f6; border-color: transparent; color: #444; }
     .org-btn.active { background: #1e293b; color: #fff; }
-    input { flex: 1; min-width: 160px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; }
-    .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: block; text-decoration: none; color: inherit; }
-    .card:hover { transform: translateY(-2px); transition: 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    input { flex: 1; min-width: 150px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; }
+    .card { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: 0.15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .card.read { opacity: 0.55; background: #f8fafc; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-meta-right { display: flex; align-items: center; gap: 8px; }
     .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 6px; font-weight: bold; margin-right: 6px; }
     .평택 { background: #dbeafe; color: #1d4ed8; }
     .안성 { background: #dcfce7; color: #15803d; }
     .new-badge { background: #ef4444; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; vertical-align: middle; }
+    .read-badge { background: #cbd5e1; color: #475569; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; vertical-align: middle; }
     .org { font-size: 13px; color: #666; }
     .date { font-size: 12px; color: #888; }
-    .title { font-size: 16px; font-weight: 600; margin-top: 8px; line-height: 1.4; }
+    .star-btn { background: none; border: none; padding: 2px 4px; font-size: 18px; line-height: 1; cursor: pointer; color: #cbd5e1; border-radius: 6px; }
+    .star-btn:hover { background: #f1f5f9; }
+    .star-btn.starred { color: #eab308; }
+    .card-link { display: block; text-decoration: none; color: inherit; margin-top: 8px; }
+    .title { font-size: 16px; font-weight: 600; line-height: 1.4; }
   </style>
 </head>
 <body>
-  <h1>📢 평택·안성 숨은 채용 공고</h1>
+  <div class="header">
+    <h1>📢 평택·안성 숨은 채용 공고</h1>
+    <span class="updated-at" id="updated-at"></span>
+  </div>
 
-  <!-- 1단: 지역 필터 + 검색 -->
+  <!-- 1단: 지역 필터 + 찜 필터 + 검색 -->
   <div class="controls">
     <button class="region-btn active" onclick="setRegion('전체', this)">전체</button>
     <button class="region-btn" onclick="setRegion('평택', this)">평택</button>
     <button class="region-btn" onclick="setRegion('안성', this)">안성</button>
+    <button class="star-filter-btn" id="star-filter-btn" onclick="toggleStarFilter()">⭐ 찜 (0)</button>
     <input type="text" id="search" placeholder="키워드 검색 (예: 공무직, 사무)" oninput="render()" />
   </div>
 
@@ -46,12 +60,29 @@
     let allJobs = [];
     let currentRegion = "전체";
     let currentOrg = "전체";
+    let onlyStarred = false;
+
+    const readSet = new Set(JSON.parse(localStorage.getItem("readJobs") || "[]"));
+    const starSet = new Set(JSON.parse(localStorage.getItem("starredJobs") || "[]"));
+
+    function getJobKey(job) {
+      return `${job.org}::${job.title}`;
+    }
 
     fetch("jobs.json")
       .then(res => res.json())
       .then(data => {
-        // 게시물 날짜 기준 최신순 확실하게 정렬
-        allJobs = data.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        const jobs = Array.isArray(data) ? data : (data.jobs || []);
+        const updatedAt = Array.isArray(data) ? "" : (data.updated_at || "");
+        if (updatedAt) {
+          document.getElementById("updated-at").textContent = `최근 업데이트: ${updatedAt}`;
+        }
+
+        allJobs = jobs
+          .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+          .map((job, idx) => ({ ...job, _idx: idx }));
+
+        updateStarFilterBtn();
         renderOrgTabs();
         render();
       })
@@ -61,7 +92,7 @@
 
     function setRegion(region, btn) {
       currentRegion = region;
-      currentOrg = "전체"; // 지역을 바꾸면 기관 선택은 전체로 초기화
+      currentOrg = "전체";
       document.querySelectorAll(".region-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderOrgTabs();
@@ -74,7 +105,38 @@
       render();
     }
 
-    // 현재 선택된 지역에 맞는 기관 탭과 공고 개수 자동 생성
+    function toggleStarFilter() {
+      onlyStarred = !onlyStarred;
+      document.getElementById("star-filter-btn").classList.toggle("active", onlyStarred);
+      render();
+    }
+
+    function updateStarFilterBtn() {
+      const count = allJobs.filter(job => starSet.has(getJobKey(job))).length;
+      document.getElementById("star-filter-btn").textContent = `⭐ 찜 (${count})`;
+    }
+
+    function toggleStar(idx) {
+      const key = getJobKey(allJobs[idx]);
+      if (starSet.has(key)) {
+        starSet.delete(key);
+      } else {
+        starSet.add(key);
+      }
+      localStorage.setItem("starredJobs", JSON.stringify([...starSet]));
+      updateStarFilterBtn();
+      render();
+    }
+
+    function markRead(idx) {
+      const key = getJobKey(allJobs[idx]);
+      if (!readSet.has(key)) {
+        readSet.add(key);
+        localStorage.setItem("readJobs", JSON.stringify([...readSet]));
+        render();
+      }
+    }
+
     function renderOrgTabs() {
       const regionJobs = allJobs.filter(job => currentRegion === "전체" || job.region === currentRegion);
       const orgCounts = {};
@@ -102,33 +164,49 @@
     function render() {
       const keyword = document.getElementById("search").value.trim();
       const filtered = allJobs.filter(job => {
+        const key = getJobKey(job);
         const matchRegion = currentRegion === "전체" || job.region === currentRegion;
         const matchOrg = currentOrg === "전체" || job.org === currentOrg;
+        const matchStar = !onlyStarred || starSet.has(key);
         const matchWord = !keyword || job.title.includes(keyword) || job.org.includes(keyword);
-        return matchRegion && matchOrg && matchWord;
+        return matchRegion && matchOrg && matchStar && matchWord;
       });
 
       const listEl = document.getElementById("list");
       if (filtered.length === 0) {
-        listEl.innerHTML = "<p>조건에 맞는 공고가 아직 없습니다.</p>";
+        listEl.innerHTML = "<p>조건에 맞는 공고가 없습니다.</p>";
         return;
       }
 
-      listEl.innerHTML = filtered.map(job => `
-        <a class="card" href="${job.link}" target="_blank">
-          <div class="card-top">
-            <div>
-              <span class="badge ${job.region}">${job.region}</span>
-              <span class="org">${job.org}</span>
+      listEl.innerHTML = filtered.map(job => {
+        const key = getJobKey(job);
+        const isRead = readSet.has(key);
+        const isStarred = starSet.has(key);
+
+        return `
+          <div class="card ${isRead ? 'read' : ''}">
+            <div class="card-top">
+              <div>
+                <span class="badge ${job.region}">${job.region}</span>
+                <span class="org">${job.org}</span>
+              </div>
+              <div class="card-meta-right">
+                <span class="date">${job.date || "날짜미상"}</span>
+                <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStar(${job._idx})" aria-label="찜하기" title="찜하기">
+                  ${isStarred ? '★' : '☆'}
+                </button>
+              </div>
             </div>
-            <span class="date">${job.date || "날짜미상"}</span>
+            <a class="card-link" href="${job.link}" target="_blank" onclick="markRead(${job._idx})">
+              <div class="title">
+                ${job.title}
+                ${isRecent(job.date) ? '<span class="new-badge">NEW</span>' : ''}
+                ${isRead ? '<span class="read-badge">읽음</span>' : ''}
+              </div>
+            </a>
           </div>
-          <div class="title">
-            ${job.title}
-            ${isRecent(job.date) ? '<span class="new-badge">NEW</span>' : ''}
-          </div>
-        </a>
-      `).join("");
+        `;
+      }).join("");
     }
   </script>
 </body>

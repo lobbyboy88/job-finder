@@ -1,6 +1,7 @@
 import json
 import os
 import re
+from datetime import datetime, timezone, timedelta
 import requests
 import urllib3
 from bs4 import BeautifulSoup
@@ -30,7 +31,7 @@ def send_telegram(new_jobs):
         return
 
     lines = [f"📢 평택·안성 새 공고 {len(new_jobs)}건 도착!\n"]
-    for job in new_jobs[:10]:  # 너무 길어지지 않게 최대 10개까지 표시
+    for job in new_jobs[:10]:
         lines.append(f"• [{job['region']} / {job['org']}]\n  {job['title']}\n  👉 {job['link']}")
 
     if len(new_jobs) > 10:
@@ -78,12 +79,12 @@ def parse_rows(rows, site, seen_titles):
     return found
 
 def crawl():
-    # 1. 기존에 저장된 공고 목록 불러오기 (새 글 비교용)
     old_keys = set()
     if os.path.exists("jobs.json"):
         try:
             with open("jobs.json", "r", encoding="utf-8") as f:
-                old_jobs = json.load(f)
+                raw = json.load(f)
+                old_jobs = raw["jobs"] if isinstance(raw, dict) else raw
                 old_keys = {(j["org"], j["title"]) for j in old_jobs}
         except Exception:
             pass
@@ -120,16 +121,22 @@ def crawl():
             print(f"   ❌ 에러 발생 ({site['org']}): {e}")
 
     results.sort(key=lambda x: x["date"], reverse=True)
-
-    # 2. 기존 목록에 없던 새 공고만 추려내기
     new_jobs = [j for j in results if (j["org"], j["title"]) not in old_keys]
 
+    # 한국 시간(KST) 기준 업데이트 시각 기록
+    kst = timezone(timedelta(hours=9))
+    updated_at = datetime.now(kst).strftime("%Y-%m-%d %H:%M")
+
+    payload = {
+        "updated_at": updated_at,
+        "jobs": results
+    }
+
     with open("jobs.json", "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"\n✅ 전체 완료! 총 {len(results)}개 저장 (신규 {len(new_jobs)}개)")
+    print(f"\n✅ 전체 완료! 총 {len(results)}개 저장 (신규 {len(new_jobs)}개) - {updated_at}")
 
-    # 3. 기존 데이터가 있었고, 새 공고가 1개 이상일 때만 텔레그램 발송
     if old_keys and new_jobs:
         send_telegram(new_jobs)
 
