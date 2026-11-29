@@ -10,10 +10,14 @@
     h1 { font-size: 22px; margin: 0; }
     .updated-at { font-size: 12px; color: #64748b; }
     .controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .category-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
     .org-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
     button { padding: 8px 14px; border: 1px solid #ddd; background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 14px; }
     button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     .star-filter-btn.active { background: #eab308; color: #fff; border-color: #eab308; }
+    .cat-btn { padding: 6px 12px; font-size: 13px; font-weight: 600; background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+    .cat-btn:hover { background: #f1f5f9; }
+    .cat-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
     .org-btn { padding: 6px 12px; font-size: 13px; font-weight: 500; background: #eef2f6; border-color: transparent; color: #444; }
     .org-btn.active { background: #1e293b; color: #fff; }
     input { flex: 1; min-width: 150px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; }
@@ -51,15 +55,27 @@
     <input type="text" id="search" placeholder="키워드 검색 (예: 공무직, 사무)" oninput="render()" />
   </div>
 
-  <!-- 2단: 기관별 자동 필터 탭 -->
+  <!-- 2단: 직군별 원클릭 필터 -->
+  <div class="category-tabs" id="category-tabs"></div>
+
+  <!-- 3단: 기관별 자동 필터 탭 -->
   <div class="org-tabs" id="org-tabs"></div>
 
   <div id="list">불러오는 중...</div>
 
   <script>
+    // 직군별 키워드 설정 (원하는 단어를 자유롭게 추가/수정 가능)
+    const JOB_CATEGORIES = {
+      "사무·행정": ["사무", "행정", "사서", "도서관", "안내", "민원", "서무", "회계", "보조", "자료실"],
+      "사회복지": ["사회복지", "복지", "상담", "돌봄", "요양", "보육", "사례관리", "생활지도", "장애인", "노인", "아동", "청소년"],
+      "전산·IT": ["전산", "IT", "개발", "웹", "디자인", "홍보", "미디어", "영상", "데이터", "시스템", "네트워크", "정보", "컴퓨터"],
+      "시설·운전": ["시설", "운전", "차량", "경비", "청소", "미화", "관리", "기계", "전기", "안전", "주차", "환경"]
+    };
+
     let allJobs = [];
     let currentRegion = "전체";
     let currentOrg = "전체";
+    let currentCategory = "";
     let onlyStarred = false;
 
     const readSet = new Set(JSON.parse(localStorage.getItem("readJobs") || "[]"));
@@ -67,6 +83,13 @@
 
     function getJobKey(job) {
       return `${job.org}::${job.title}`;
+    }
+
+    function matchesCategory(job, category) {
+      if (!category) return true;
+      const keywords = JOB_CATEGORIES[category] || [];
+      const text = `${job.title} ${job.org}`.toUpperCase();
+      return keywords.some(kw => text.includes(kw.toUpperCase()));
     }
 
     fetch("jobs.json")
@@ -83,6 +106,7 @@
           .map((job, idx) => ({ ...job, _idx: idx }));
 
         updateStarFilterBtn();
+        renderCategoryTabs();
         renderOrgTabs();
         render();
       })
@@ -95,13 +119,21 @@
       currentOrg = "전체";
       document.querySelectorAll(".region-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      renderCategoryTabs();
       renderOrgTabs();
       render();
     }
 
     function setOrg(org) {
       currentOrg = org;
+      renderCategoryTabs();
       renderOrgTabs();
+      render();
+    }
+
+    function toggleCategory(cat) {
+      currentCategory = (currentCategory === cat) ? "" : cat;
+      renderCategoryTabs();
       render();
     }
 
@@ -137,6 +169,21 @@
       }
     }
 
+    function renderCategoryTabs() {
+      const baseJobs = allJobs.filter(job => {
+        const matchRegion = currentRegion === "전체" || job.region === currentRegion;
+        const matchOrg = currentOrg === "전체" || job.org === currentOrg;
+        return matchRegion && matchOrg;
+      });
+
+      const tabsEl = document.getElementById("category-tabs");
+      tabsEl.innerHTML = Object.keys(JOB_CATEGORIES).map(cat => {
+        const count = baseJobs.filter(job => matchesCategory(job, cat)).length;
+        const active = currentCategory === cat ? "active" : "";
+        return `<button class="cat-btn ${active}" onclick="toggleCategory('${cat}')"># ${cat} (${count})</button>`;
+      }).join("");
+    }
+
     function renderOrgTabs() {
       const regionJobs = allJobs.filter(job => currentRegion === "전체" || job.region === currentRegion);
       const orgCounts = {};
@@ -167,9 +214,10 @@
         const key = getJobKey(job);
         const matchRegion = currentRegion === "전체" || job.region === currentRegion;
         const matchOrg = currentOrg === "전체" || job.org === currentOrg;
+        const matchCat = matchesCategory(job, currentCategory);
         const matchStar = !onlyStarred || starSet.has(key);
         const matchWord = !keyword || job.title.includes(keyword) || job.org.includes(keyword);
-        return matchRegion && matchOrg && matchStar && matchWord;
+        return matchRegion && matchOrg && matchCat && matchStar && matchWord;
       });
 
       const listEl = document.getElementById("list");
