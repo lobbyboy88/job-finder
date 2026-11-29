@@ -1,0 +1,35 @@
+name: 공고 자동 수집
+
+on:
+  schedule:
+    # 한국 시간 매일 오전 9시(UTC 0시), 오후 3시(UTC 6시) 자동 실행
+    - cron: '0 0,6 * * *'
+  workflow_dispatch: # 내가 원할 때 수동 버튼으로도 실행 가능
+
+permissions:
+  contents: write
+
+jobs:
+  run-crawler:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 파일 가져오기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 도구 설치
+        run: pip install requests beautifulsoup4
+
+      - name: 크롤러 실행
+        run: python crawler.py
+
+      - name: 바뀐 jobs.json 자동 저장
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add jobs.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "공고 자동 업데이트" && git push)
