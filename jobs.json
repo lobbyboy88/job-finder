@@ -1,12 +1,33 @@
 {
-  "updated_at": "2026-11-30 23:19",
+  "updated_at": "2026-11-30 23:28",
   "jobs": [
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2026년도 제7회 평택시 지방임기제공무원 채용 공고",
+      "date": "2026-12-09",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
     {
       "region": "안성",
       "org": "안성시시설관리공단",
       "title": "2027년도 제1회 기간제근로차 채용 공고",
       "date": "2026-12-08",
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 평택시정신건강복지센터 기간제 근로자 채용 공고",
+      "date": "2026-12-02",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 평택시 정신건강복지센터(안중보건지소) 기간제 근로자 채용 공고",
+      "date": "2026-12-02",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
     {
       "region": "안성",
@@ -16,11 +37,39 @@
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
     {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 송탄보건소 모자보건사업 기간제 근로자 채용공고",
+      "date": "2026-12-01",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
       "region": "안성",
       "org": "안성교육지원청",
       "title": "2026학년도 겨울방학 중 방과후 과정 운영인력 채용 계획 새로운 글",
       "date": "2026-11-30",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "평택시 통합 및 신평 도시재생현장지원센터 운영 인력(기간제 근로자) 채용 공고",
+      "date": "2026-11-30",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2026년 제6회 평택시로컬푸드재단 채용 공고(기간제근로자)",
+      "date": "2026-11-30",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2026년도 원곡면행정복지센터 청사 청소 기간제근로자 결원에 따른 채용 공고",
+      "date": "2026-11-30",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
     {
       "region": "평택",
@@ -87,6 +136,27 @@
     },
     {
       "region": "평택",
+      "org": "평택시청",
+      "title": "2027년도 평택시 스마트도시통합센터 기간제근로자(청소인부) 채용 공고",
+      "date": "2026-11-27",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 불법 주정차분야 기간제근로자 채용 공고",
+      "date": "2026-11-27",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2027년 안성시 공공체육시설 시설관리자(기간제 근로자) 채용 공고",
+      "date": "2026-11-27",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "평택",
       "org": "평택교육지원청",
       "title": "현화고등학교 교육공무직원(조리실무사) 대체 채용 공고",
       "date": "2026-11-26",
@@ -133,6 +203,20 @@
       "title": "2027학년도 미곡초등학교병설유치원 방과후 과정 특성화프로그램 강사 모집 공고",
       "date": "2026-11-25",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "(재)평택산업진흥원 직원(계약직) 채용공고",
+      "date": "2026-11-25",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2026년 제2회 안성시 공무직 신규 채용 공고(변경)(도로보수원 등 3개 분야)",
+      "date": "2026-11-25",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
     {
       "region": "평택",
@@ -189,6 +273,139 @@
       "title": "282 2026년 제8차 직원채용(본부장) 추진 공고문 2026.08.28",
       "date": "2026-08-28",
       "link": "https://www.pccf.or.kr/bbs/list.do?key=2603120031"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2026 하반기 일반 공정선거지원단 모집 안내",
+      "date": "2026-06-11",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "한길학교 사무직원(운전9급) 채용 공고",
+      "date": "2026-05-28",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "한경국립대학교 기간제근로자(사무원, 참모사무원, 환경미화원) 채용 공고",
+      "date": "2026-02-25",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "26년 (사) 경기도 시각장애인연합회 안성시지회 재활교육사업 강사채용",
+      "date": "2026-01-22",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2026년 공익직불 이행점검 기간제근로자 채용공고",
+      "date": "2026-01-05",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "안성시가족센터 시설관리직 채용",
+      "date": "2025-04-09",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2025년도 초등스포츠클럽 매니저 채용",
+      "date": "2025-03-11",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "[경기/안성] 공립(죽산)작은도서관 기간제 사서 모집",
+      "date": "2025-01-24",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2025년 공익직불 이행점검 기간제 근로자 채용공고",
+      "date": "2025-01-09",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "안성시각협회_ 복지일자리 모집공고",
+      "date": "2024-12-27",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2025년 안성시노인복지관 평생교육사업 강사채용",
+      "date": "2024-12-17",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "안성시아동보호전문기관 직원채용공고(2차)",
+      "date": "2024-10-24",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "안성시아동보호전문기관 직원채용 공고(사회복지사, 임상심리사 등)",
+      "date": "2024-10-02",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "제5708부대 민간조리원 채용 공고",
+      "date": "2024-03-20",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "2024년 안성시노인복지관 평생교육사업 강사 채용",
+      "date": "2023-12-07",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "북한이탈주민정착지원사무소 위생직 청소원 채용",
+      "date": "2023-11-15",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "안성시노인복지관 응급안전안심서비스 응급관리요원 채용",
+      "date": "2023-11-01",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(유관기관)",
+      "title": "교육공무직원 조리실무사 채용",
+      "date": "2023-08-09",
+      "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시복지재단",
+      "title": "채용서류 반환 신청 안내",
+      "date": "2021-05-04",
+      "link": "https://www.pyeongtaek.go.kr/ptwf/board/list.do?bbsId=sub02_06"
     }
   ]
 }
