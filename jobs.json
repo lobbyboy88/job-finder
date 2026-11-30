@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-11-29 20:35",
+  "updated_at": "2026-11-30 23:03",
   "jobs": [
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2026년도 제7회 평택시 지방임기제공무원 채용 공고",
+      "date": "2026-12-09",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
     {
       "region": "안성",
       "org": "안성시시설관리공단",
@@ -11,14 +18,14 @@
     {
       "region": "평택",
       "org": "평택시청",
-      "title": "2027년 배다리도서관 기간제근로자(청소,경비,주말자료실) 채용 공고",
+      "title": "2027년 평택시정신건강복지센터 기간제 근로자 채용 공고",
       "date": "2026-12-02",
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
     {
       "region": "평택",
       "org": "평택시청",
-      "title": "2027년 안중도서관 기간제 근로자(청소, 경비, 주말자료실) 채용 공고",
+      "title": "2027년 평택시 정신건강복지센터(안중보건지소) 기간제 근로자 채용 공고",
       "date": "2026-12-02",
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
@@ -28,6 +35,41 @@
       "title": "2027년도 제2회 계약직[라급] 직원 채용 공고",
       "date": "2026-12-01",
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 송탄보건소 모자보건사업 기간제 근로자 채용공고",
+      "date": "2026-12-01",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성교육지원청",
+      "title": "2026학년도 겨울방학 중 방과후 과정 운영인력 채용 계획 새로운 글",
+      "date": "2026-11-30",
+      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "평택시 통합 및 신평 도시재생현장지원센터 운영 인력(기간제 근로자) 채용 공고",
+      "date": "2026-11-30",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2026년 제6회 평택시로컬푸드재단 채용 공고(기간제근로자)",
+      "date": "2026-11-30",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2026년도 원곡면행정복지센터 청사 청소 기간제근로자 결원에 따른 채용 공고",
+      "date": "2026-11-30",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
     {
       "region": "평택",
@@ -177,13 +219,6 @@
       "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
     {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "대덕면 기간제근로자(주민자치회 행정간사) 채용 공고",
-      "date": "2026-11-25",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
       "region": "평택",
       "org": "평택교육지원청",
       "title": "세교중학교 교육공무직원(조리실무사) 병가 대체 인력 채용 공고",
@@ -206,20 +241,6 @@
     },
     {
       "region": "안성",
-      "org": "안성교육지원청",
-      "title": "2026학년도 겨울방학 중 방과후과정 운영인력 채용 공고(3차)",
-      "date": "2026-11-24",
-      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
-    },
-    {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "2027년 농작업안전관리자 모집 공고",
-      "date": "2026-11-23",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
-      "region": "안성",
       "org": "안성시시설관리공단",
       "title": "2026년도 제4회 기간제근로자 채용 정정 공고",
       "date": "2026-11-17",
@@ -233,25 +254,11 @@
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
     {
-      "region": "안성",
-      "org": "안성시시설관리공단",
-      "title": "2026년도 제4회 기간제근로자 채용 공고",
-      "date": "2026-11-17",
-      "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
-    },
-    {
       "region": "평택",
       "org": "평택시문화재단",
-      "title": "공지 2026년 제4차 평택시립국악관현악단 단원 채용 공고 2026.11.09",
+      "title": "287 2026년 제4차 평택시립국악관현악단 단원 채용 공고 2026.11.09",
       "date": "2026-11-09",
       "link": "https://www.pccf.or.kr/bbs/list.do?key=2603120031"
-    },
-    {
-      "region": "평택",
-      "org": "평택도시공사",
-      "title": "팽성청담스포츠센터 11월 수영장 회원 추가모집 안내첨부파일",
-      "date": "2026-10-21",
-      "link": "https://www.puc.or.kr/noticeInfo/noticeInfoList.do"
     },
     {
       "region": "평택",
@@ -259,13 +266,6 @@
       "title": "285 2026년 제9차 평택시문화재단 직원 채용 공고 2026.10.15",
       "date": "2026-10-15",
       "link": "https://www.pccf.or.kr/bbs/list.do?key=2603120031"
-    },
-    {
-      "region": "평택",
-      "org": "평택도시공사",
-      "title": "「2026 평택호 버거피크닉」푸드트럭(음식판매자동차) 참여업체 모집 공고(변경공고)첨부파일",
-      "date": "2026-09-18",
-      "link": "https://www.puc.or.kr/noticeInfo/noticeInfoList.do"
     },
     {
       "region": "평택",
@@ -315,13 +315,6 @@
       "title": "안성시가족센터 시설관리직 채용",
       "date": "2025-04-09",
       "link": "https://www.anseong.go.kr/findjob/relevantOrgRecruit/list.do?mId=0102020000"
-    },
-    {
-      "region": "평택",
-      "org": "평택도시공사",
-      "title": "평택도시공사 직원 사칭 주의 안내",
-      "date": "2025-04-03",
-      "link": "https://www.puc.or.kr/noticeInfo/noticeInfoList.do"
     },
     {
       "region": "안성",
