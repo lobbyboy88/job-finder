@@ -2,7 +2,7 @@ name: 공고 자동 수집
 
 on:
   schedule:
-    - cron: '0 0,6 * * *' # 매일 한국시간 오전 9시, 오후 3시 실행
+    - cron: '23 0,6 * * *' # 매일 한국시간 오전 9시 23분, 오후 3시 23분 실행
   workflow_dispatch:      # 수동 실행 버튼 활성화
 
 permissions:
