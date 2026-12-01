@@ -1,6 +1,27 @@
 {
-  "updated_at": "2026-12-01 09:16",
+  "updated_at": "2026-12-02 01:17",
   "jobs": [
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2026년도 제3회 평택시의회 지방임기제공무원 채용 재공고",
+      "date": "2026-12-09",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 송탄보건소 결핵관리실 기간제근로자(간호사) 채용 공고",
+      "date": "2026-12-09",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 송탄보건소 예방접종실 기간제근로자(간호사) 채용 공고",
+      "date": "2026-12-09",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
     {
       "region": "평택",
       "org": "평택시청",
@@ -37,6 +58,27 @@
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
     {
+      "region": "평택",
+      "org": "평택교육지원청",
+      "title": "평택서재초등학교 교육공무직원(초등보육전담사) 대체인력 채용 공고 새로운 글",
+      "date": "2026-12-01",
+      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
+    },
+    {
+      "region": "안성",
+      "org": "안성교육지원청",
+      "title": "2027학년도 교과협력강사 모집 공고 새로운 글",
+      "date": "2026-12-01",
+      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "안성",
+      "org": "안성교육지원청",
+      "title": "2027학년도 미곡초등학교 문화예술체육 교육활동 강사 채용 공고 새로운 글",
+      "date": "2026-12-01",
+      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
       "region": "안성",
       "org": "안성교육지원청",
       "title": "2026학년도 겨울방학 중 방과후과정 운영인력 채용 공고(1차) 새로운 글",
@@ -46,9 +88,16 @@
     {
       "region": "안성",
       "org": "안성교육지원청",
-      "title": "2027학년도 방과후학교 개인위탁 외부강사 공고(2차) 새로운 글",
+      "title": "[골프/영어] 2027학년도 방과후학교 개인위탁 외부강사 공고(2차) 새로운 글",
       "date": "2026-12-01",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 평택시 안중보건지소 치매안심센터 기간제 근로자 채용 공고",
+      "date": "2026-12-01",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
     {
       "region": "평택",
@@ -59,8 +108,29 @@
     },
     {
       "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2026년 12월 안성시 기간제근로자 통합채용 계획 공고(정정)",
+      "date": "2026-12-01",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2026년 12월 안성시 기간제근로자 통합채용 계획 공고",
+      "date": "2026-12-01",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "(긴급)기간제근로자(통제초소 운영요원) 채용 공고",
+      "date": "2026-12-01",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "안성",
       "org": "안성교육지원청",
-      "title": "2026학년도 겨울방학 중 방과후 과정 운영인력 채용 계획 새로운 글",
+      "title": "2026학년도 겨울방학 중 방과후 과정 운영인력 채용 계획",
       "date": "2026-11-30",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
     },
@@ -143,27 +213,6 @@
     },
     {
       "region": "안성",
-      "org": "안성교육지원청",
-      "title": "겨울방학 중 특수교육종일반 운영인력 채용 공고(2차)",
-      "date": "2026-11-27",
-      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
-    },
-    {
-      "region": "평택",
-      "org": "평택시청",
-      "title": "2027년도 평택시 스마트도시통합센터 기간제근로자(청소인부) 채용 공고",
-      "date": "2026-11-27",
-      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "평택",
-      "org": "평택시청",
-      "title": "2027년 불법 주정차분야 기간제근로자 채용 공고",
-      "date": "2026-11-27",
-      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "안성",
       "org": "안성시청(공공)",
       "title": "2027년 안성시 공공체육시설 시설관리자(기간제 근로자) 채용 공고",
       "date": "2026-11-27",
@@ -175,13 +224,6 @@
       "title": "현화고등학교 교육공무직원(조리실무사) 대체 채용 공고",
       "date": "2026-11-26",
       "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
-    },
-    {
-      "region": "안성",
-      "org": "안성교육지원청",
-      "title": "2027학년도 유치원 방과후특성화 강사 모집",
-      "date": "2026-11-26",
-      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
     },
     {
       "region": "평택",
@@ -206,20 +248,6 @@
     },
     {
       "region": "평택",
-      "org": "평택시청",
-      "title": "(재)평택산업진흥원 직원(계약직) 채용공고",
-      "date": "2026-11-25",
-      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "2026년 제2회 안성시 공무직 신규 채용 공고(변경)(도로보수원 등 3개 분야)",
-      "date": "2026-11-25",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
-      "region": "평택",
       "org": "평택교육지원청",
       "title": "세교중학교 교육공무직원(조리실무사) 병가 대체 인력 채용 공고",
       "date": "2026-11-24",
@@ -233,23 +261,9 @@
       "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
     },
     {
-      "region": "평택",
-      "org": "평택교육지원청",
-      "title": "2026년 4회 반지초등학교 교육공무직원(조리실무사) 대체근로자 채용 공고",
-      "date": "2026-11-24",
-      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
-    },
-    {
       "region": "안성",
       "org": "안성시시설관리공단",
       "title": "2026년도 제4회 기간제근로자 채용 정정 공고",
-      "date": "2026-11-17",
-      "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
-    },
-    {
-      "region": "안성",
-      "org": "안성시시설관리공단",
-      "title": "2027년 제1회 계약직[다급] 직원 채용 공고",
       "date": "2026-11-17",
       "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
