@@ -13,6 +13,15 @@ INCLUDE_WORDS = ["공무직", "채용", "모집", "기간제", "계약직", "구
 EXCLUDE_WORDS = ["합격", "서류전형", "면접", "결과", "취소", "마감", "공개", "도움방", "인력풀", "공고문서"]
 WEBAPP_URL = "https://lobbyboy88.github.io/job-finder/"
 
+# ==========================================
+# 🤖 AI 추천/제외 기준 (나중에 여기만 고치면 됩니다!)
+# ==========================================
+AI_CRITERIA = """
+- 선호 직군: 사회복지, 전산·IT, 행정·사무, 시설·운전
+- 선호 고용형태: 정규직, 공무직, 무기계약직, 임기제 우선 (별점 높게)
+- 제외 대상: 청소, 미화, 단순 노무, 방과후/초단기 알바 등
+"""
+
 def is_good_job(title):
     has_include = any(word in title for word in INCLUDE_WORDS)
     has_exclude = any(word in title for word in EXCLUDE_WORDS)
@@ -24,26 +33,126 @@ def extract_date(text):
         return f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
     return ""
 
+def analyze_jobs_with_ai(new_jobs):
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key or not new_jobs:
+        return None
+
+    target_jobs = new_jobs[:20]  # 한 번에 최대 20건 분석
+    job_list_text = "\n".join(
+        [f"{i}. [{j['region']} / {j['org']}] {j['title']}" for i, j in enumerate(target_jobs)]
+    )
+
+    prompt = f"""
+당신은 평택·안성 지역 공무직/계약직 채용 공고를 분석하는 AI 비서입니다.
+아래 [사용자 기준]에 따라 [신규 공고 목록]을 분석해 주세요.
+
+[사용자 기준]
+{AI_CRITERIA}
+
+[신규 공고 목록]
+{job_list_text}
+
+각 공고에 대해 아래 형식의 JSON 배열로만 응답하세요.
+[
+  {{
+    "index": 0,
+    "exclude": false,
+    "stars": 5,
+    "reason": "사회복지 관련 정규직 공고로 우선 검토 추천 (25자 이내 한 줄 요약)"
+  }}
+]
+- exclude: 제외 대상(청소, 미화, 단기알바 등)에 명확히 해당하면 true, 아니면 false
+- stars: 1~5 정수 (선호 직군 + 공무직/정규직이면 5, 선호 직군 기간제면 4, 일반 행정/기타면 3, 관련성 낮으면 1~2)
+- reason: 추천 이유 또는 공고 핵심 특징을 25자 이내 한글로 간결하게 작성
+"""
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "temperature": 0.2
+        }
+    }
+
+    try:
+        res = requests.post(url, json=payload, timeout=30)
+        res.raise_for_status()
+        data = res.json()
+        raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+        ai_results = json.loads(raw_text)
+
+        recommended = []
+        excluded_count = 0
+
+        for item in ai_results:
+            idx = item.get("index")
+            if idx is None or not (0 <= idx < len(target_jobs)):
+                continue
+            if item.get("exclude", False):
+                excluded_count += 1
+                continue
+
+            job_copy = target_jobs[idx].copy()
+            job_copy["stars"] = max(1, min(5, int(item.get("stars", 3))))
+            job_copy["reason"] = item.get("reason", "")
+            recommended.append(job_copy)
+
+        # 별점 높은 순으로 정렬
+        recommended.sort(key=lambda x: x["stars"], reverse=True)
+        print(f"🤖 AI 분석 완료: 추천 {len(recommended)}건 / 제외 {excluded_count}건")
+        return recommended, excluded_count
+
+    except Exception as e:
+        print(f"⚠️ AI 분석 실패 (기존 방식으로 대체 발송): {e}")
+        return None
+
 def send_telegram(new_jobs):
     token = os.environ.get("TELEGRAM_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat_id or not new_jobs:
         return
 
-    lines = [f"📢 평택·안성 새 공고 {len(new_jobs)}건 도착!\n"]
-    for job in new_jobs[:10]:
-        lines.append(f"• [{job['region']} / {job['org']}]\n  {job['title']}\n  👉 {job['link']}")
+    ai_output = analyze_jobs_with_ai(new_jobs)
 
-    if len(new_jobs) > 10:
-        lines.append(f"\n...외 {len(new_jobs) - 10}건 더 있음")
+    if ai_output is not None:
+        recommended, excluded_count = ai_output
+        if not recommended:
+            print(f"🧹 신규 공고 {len(new_jobs)}건이 모두 제외 조건에 해당해 텔레그램 알림을 생략합니다.")
+            return
 
-    lines.append(f"\n📱 전체 보기: {WEBAPP_URL}")
+        header = f"🤖 평택·안성 AI 맞춤 공고 브리핑 ({len(recommended)}건)"
+        if excluded_count > 0:
+            header += f"\n(청소·단기 등 {excluded_count}건 자동 제외됨)"
+        lines = [header]
+
+        for job in recommended[:10]:
+            star_str = "⭐" * job["stars"]
+            lines.append(
+                f"{star_str} [{job['region']} / {job['org']}]\n"
+                f"{job['title']}\n"
+                f"💡 {job['reason']}\n"
+                f"👉 {job['link']}"
+            )
+
+        if len(recommended) > 10:
+            lines.append(f"...외 추천 공고 {len(recommended) - 10}건 더 있음")
+    else:
+        # AI 오류 시 기존 방식으로 안전하게 발송
+        lines = [f"📢 평택·안성 새 공고 {len(new_jobs)}건 도착!"]
+        for job in new_jobs[:10]:
+            lines.append(f"• [{job['region']} / {job['org']}]\n  {job['title']}\n  👉 {job['link']}")
+        if len(new_jobs) > 10:
+            lines.append(f"...외 {len(new_jobs) - 10}건 더 있음")
+
+    lines.append(f"📱 전체 보기: {WEBAPP_URL}")
     text = "\n\n".join(lines)
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     try:
         requests.post(url, data={"chat_id": chat_id, "text": text, "disable_web_page_preview": True}, timeout=10)
-        print(f"📨 텔레그램으로 새 공고 {len(new_jobs)}건 알림 발송 완료!")
+        print("📨 텔레그램 알림 발송 완료!")
     except Exception as e:
         print(f"❌ 텔레그램 발송 실패: {e}")
 
@@ -121,24 +230,4 @@ def crawl():
             print(f"   ❌ 에러 발생 ({site['org']}): {e}")
 
     results.sort(key=lambda x: x["date"], reverse=True)
-    new_jobs = [j for j in results if (j["org"], j["title"]) not in old_keys]
-
-    # 한국 시간(KST) 기준 업데이트 시각 기록
-    kst = timezone(timedelta(hours=9))
-    updated_at = datetime.now(kst).strftime("%Y-%m-%d %H:%M")
-
-    payload = {
-        "updated_at": updated_at,
-        "jobs": results
-    }
-
-    with open("jobs.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    print(f"\n✅ 전체 완료! 총 {len(results)}개 저장 (신규 {len(new_jobs)}개) - {updated_at}")
-
-    if old_keys and new_jobs:
-        send_telegram(new_jobs)
-
-if __name__ == "__main__":
-    crawl()
+    new_jobs = [j for
