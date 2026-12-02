@@ -33,10 +33,43 @@ def extract_date(text):
         return f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
     return ""
 
+def get_available_flash_model(api_key):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    try:
+        res = requests.get(url, timeout=10)
+        res.raise_for_status()
+        models = res.json().get("models", [])
+        preferred = []
+        fallback = []
+        for m in models:
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" not in methods or "gemini" not in name.lower():
+                continue
+            if any(x in name.lower() for x in ["image", "audio", "tts", "vision", "embedding"]):
+                continue
+            if "flash" in name.lower():
+                preferred.append(name)
+            else:
+                fallback.append(name)
+
+        if preferred:
+            preferred.sort(reverse=True)
+            return preferred[0]
+        if fallback:
+            fallback.sort(reverse=True)
+            return fallback[0]
+    except Exception as e:
+        print(f"⚠️ 모델 목록 조회 실패: {e}")
+    return "gemini-2.0-flash"
+
 def analyze_jobs_with_ai(new_jobs):
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key or not new_jobs:
         return None
+
+    model_name = get_available_flash_model(api_key)
+    print(f"🤖 선택된 AI 모델: {model_name}")
 
     target_jobs = new_jobs[:20]  # 한 번에 최대 20건 분석
     job_list_text = "\n".join(
@@ -67,7 +100,7 @@ def analyze_jobs_with_ai(new_jobs):
 - reason: 추천 이유 또는 공고 핵심 특징을 25자 이내 한글로 간결하게 작성
 """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
