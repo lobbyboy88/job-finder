@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 09:16",
+  "updated_at": "2026-12-02 23:57",
   "jobs": [
     {
       "region": "평택",
@@ -9,32 +9,60 @@
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
     {
+      "region": "안성",
+      "org": "안성시시설관리공단",
+      "title": "2027년도 제1회 기간제근로차 채용 공고",
+      "date": "2026-12-08",
+      "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년도 평택시청 시청사 환경미화 기간제근로자 채용 공고",
+      "date": "2026-12-03",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "평택",
+      "org": "평택교육지원청",
+      "title": "송탄중학교 교육공무직(조리실무사) 대체직 채용 공고 새로운 글",
+      "date": "2026-12-02",
+      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
+    },
+    {
+      "region": "평택",
+      "org": "평택교육지원청",
+      "title": "2026년 4회 반지초등학교 교육공무직원(조리실무사) 대체근로자 채용 재공고 새로운 글",
+      "date": "2026-12-02",
+      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
+    },
+    {
+      "region": "안성",
+      "org": "안성교육지원청",
+      "title": "겨울방학 방학 중 방과후 과정 운영인력 채용 공고 새로운 글",
+      "date": "2026-12-02",
+      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
+    },
+    {
+      "region": "평택",
+      "org": "평택시청",
+      "title": "2027년 평택보건소 결핵관리실 기간제근로자(간호사) 채용 공고",
+      "date": "2026-12-02",
+      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
       "region": "평택",
       "org": "평택시청",
       "title": "2027년 송탄보건소 결핵관리실 기간제근로자(간호사) 채용 공고",
-      "date": "2026-12-09",
+      "date": "2026-12-02",
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
     },
     {
       "region": "평택",
       "org": "평택시청",
       "title": "2027년 송탄보건소 예방접종실 기간제근로자(간호사) 채용 공고",
-      "date": "2026-12-09",
+      "date": "2026-12-02",
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "평택",
-      "org": "평택시청",
-      "title": "2026년도 제7회 평택시 지방임기제공무원 채용 공고",
-      "date": "2026-12-09",
-      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "안성",
-      "org": "안성시시설관리공단",
-      "title": "2027년도 제1회 기간제근로차 채용 공고",
-      "date": "2026-12-08",
-      "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
     {
       "region": "평택",
@@ -59,6 +87,13 @@
     },
     {
       "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2027년 양성면 기간제근로자(주민자치회 행정간사) 채용 공고",
+      "date": "2026-12-02",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "안성",
       "org": "안성시시설관리공단",
       "title": "2027년도 제2회 계약직[라급] 직원 채용 공고",
       "date": "2026-12-01",
@@ -67,21 +102,21 @@
     {
       "region": "평택",
       "org": "평택교육지원청",
-      "title": "평택서재초등학교 교육공무직원(초등보육전담사) 대체인력 채용 공고 새로운 글",
+      "title": "평택서재초등학교 교육공무직원(초등보육전담사) 대체인력 채용 공고",
       "date": "2026-12-01",
       "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
     },
     {
       "region": "안성",
       "org": "안성교육지원청",
-      "title": "2027학년도 교과협력강사 모집 공고 새로운 글",
+      "title": "2027학년도 교과협력강사 모집 공고",
       "date": "2026-12-01",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
     },
     {
       "region": "안성",
       "org": "안성교육지원청",
-      "title": "2027학년도 미곡초등학교 문화예술체육 교육활동 강사 채용 공고 새로운 글",
+      "title": "2027학년도 미곡초등학교 문화예술체육 교육활동 강사 채용 공고",
       "date": "2026-12-01",
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
     },
@@ -150,20 +185,6 @@
     },
     {
       "region": "평택",
-      "org": "평택시청",
-      "title": "2026년 제6회 평택시로컬푸드재단 채용 공고(기간제근로자)",
-      "date": "2026-11-30",
-      "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
-    },
-    {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "2026년도 원곡면행정복지센터 청사 청소 기간제근로자 결원에 따른 채용 공고",
-      "date": "2026-11-30",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
-      "region": "평택",
       "org": "평택교육지원청",
       "title": "2027학년도 현화초등학교 돌봄교실 특기적성프로그램 강사 모집 공고",
       "date": "2026-11-27",
@@ -212,20 +233,6 @@
       "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
     },
     {
-      "region": "안성",
-      "org": "안성교육지원청",
-      "title": "2026 학습도약 계절학기 방과후학교 개인위탁 외부강사 공고",
-      "date": "2026-11-27",
-      "link": "https://www.goean.kr/goean/na/ntt/selectNttList.do?mi=4565&bbsId=2801"
-    },
-    {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "2027년 안성시 공공체육시설 시설관리자(기간제 근로자) 채용 공고",
-      "date": "2026-11-27",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
       "region": "평택",
       "org": "평택교육지원청",
       "title": "현화고등학교 교육공무직원(조리실무사) 대체 채용 공고",
@@ -252,27 +259,6 @@
       "title": "2026학년도 가내초등학교 교육공무직(조리실무사) 대체근로자 채용공고",
       "date": "2026-11-25",
       "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
-    },
-    {
-      "region": "평택",
-      "org": "평택교육지원청",
-      "title": "세교중학교 교육공무직원(조리실무사) 병가 대체 인력 채용 공고",
-      "date": "2026-11-24",
-      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
-    },
-    {
-      "region": "평택",
-      "org": "평택교육지원청",
-      "title": "현촌초등학교 조리사(교육공무직원) 결원에 따른 대체근로자 채용 공고(2차)",
-      "date": "2026-11-24",
-      "link": "https://yongi-m.goept.kr/goept/na/ntt/selectNttList.do?mi=10064&bbsId=10077"
-    },
-    {
-      "region": "안성",
-      "org": "안성시시설관리공단",
-      "title": "2026년도 제4회 기간제근로자 채용 정정 공고",
-      "date": "2026-11-17",
-      "link": "https://www.asimc.or.kr/portal/contents.do?mid=0302000000"
     },
     {
       "region": "평택",
