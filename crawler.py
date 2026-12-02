@@ -230,4 +230,24 @@ def crawl():
             print(f"   ❌ 에러 발생 ({site['org']}): {e}")
 
     results.sort(key=lambda x: x["date"], reverse=True)
-    new_jobs = [j for
+    new_jobs = [j for j in results if (j["org"], j["title"]) not in old_keys]
+
+    # 한국 시간(KST) 기준 업데이트 시각 기록
+    kst = timezone(timedelta(hours=9))
+    updated_at = datetime.now(kst).strftime("%Y-%m-%d %H:%M")
+
+    payload = {
+        "updated_at": updated_at,
+        "jobs": results
+    }
+
+    with open("jobs.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    print(f"\n✅ 전체 완료! 총 {len(results)}개 저장 (신규 {len(new_jobs)}개) - {updated_at}")
+
+    if old_keys and new_jobs:
+        send_telegram(new_jobs)
+
+if __name__ == "__main__":
+    crawl()
