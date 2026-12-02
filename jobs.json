@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 23:57",
+  "updated_at": "2026-12-03 00:03",
   "jobs": [
     {
       "region": "평택",
@@ -21,6 +21,13 @@
       "title": "2027년도 평택시청 시청사 환경미화 기간제근로자 채용 공고",
       "date": "2026-12-03",
       "link": "https://www.pyeongtaek.go.kr/pyeongtaek/recruitAnm/list.do?mid=0401040000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
+      "title": "2027년 안성시립 남사당바우덕이 풍물단 학생단원 모집공고",
+      "date": "2026-12-03",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
     {
       "region": "평택",
@@ -151,6 +158,13 @@
     {
       "region": "안성",
       "org": "안성시청(공공)",
+      "title": "2026년 12월 안성시 기간제근로자 통합채용 계획 공고(정정)",
+      "date": "2026-12-01",
+      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
+    },
+    {
+      "region": "안성",
+      "org": "안성시청(공공)",
       "title": "2026년 12월 안성시 기간제근로자 통합채용 계획 공고",
       "date": "2026-12-01",
       "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
@@ -159,13 +173,6 @@
       "region": "안성",
       "org": "안성시청(공공)",
       "title": "(긴급)기간제근로자(통제초소 운영요원) 채용 공고",
-      "date": "2026-12-01",
-      "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
-    },
-    {
-      "region": "안성",
-      "org": "안성시청(공공)",
-      "title": "2026년 12월 안성시 기간제근로자 통합채용 계획 공고(정정)",
       "date": "2026-12-01",
       "link": "https://www.anseong.go.kr/findjob/saeol/gosiList.do?seCode=05&mId=0102010000"
     },
